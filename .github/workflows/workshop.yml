@@ -52,4 +52,4 @@ jobs:
           ruff check app tests scripts
           ruff format --check app tests scripts
           mypy app
-          pytest -q
+          PYTHONPATH=. pytest -q
