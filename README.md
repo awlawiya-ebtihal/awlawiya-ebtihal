@@ -67,9 +67,7 @@ flowchart LR
         Main --> Actions["GitHub Actions (build-and-test)"]
         Actions --> Tag["Release / Tag v1.0.0"]
     end
-
----
-
+```
 ## **Real-Time & Multi-Stage Workflow Progression**
 
 * Tracked iterative development across engineering stages under **STAGE = 3** in **Copy_of_Awlawiya.ipynb** and GitHub branches/PRs (**#1** and **#2**).
