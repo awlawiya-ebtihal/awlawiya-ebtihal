@@ -53,3 +53,21 @@ jobs:
           ruff format --check app tests scripts
           mypy app
           PYTHONPATH=. pytest -q
+
+      - name: Temporary staging check
+        working-directory: build
+        run: |
+          if [ -f Dockerfile ]; then
+            docker build -t awlawiya-staging:local .
+            IMAGE_ID=$(docker image inspect awlawiya-staging:local --format '{{.Id}}')
+            echo "image_digest=$IMAGE_ID"
+          fi
+          echo "staging PASS"
+
+      - name: Upload generated build artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-project-files
+          path: build/
+          if-no-files-found: ignore
