@@ -61,8 +61,97 @@ FastAPI Service (app/main.py)
                                                ▼
                                     200 OK Response (priority, score, model_version)
 
+
 Notebook & CI/CD Flow:
 notebooks/Awlawiya.ipynb (Copy_of_Awlawiya.ipynb + REVIEW.md)
        │
        ▼
 Branches / PRs (#1, #2) ──► main Branch (STAGE = 3) ──► GitHub Actions (build-and-test) ──► Release v1.0.0
+```
+---
+
+## **Real-Time & Multi-Stage Workflow Progression**
+
+- Tracked iterative development across Day 1 API contracts and validation, Day 2 verification (`STAGE = 2` on **workshop-ebtihal**), and multi-stage workflows under **STAGE = 3** in **notebooks/Awlawiya.ipynb** (**Copy_of_Awlawiya.ipynb**) and GitHub branches/PRs (**#1** and **#2**).
+- Linked notebook execution outputs (**Saved REVIEW.md**) with repository merges on **main** and automated GitHub Actions verification.
+
+---
+
+## **Additional Service Capabilities: Readiness, Health & Error Handling**
+
+- **Health & Readiness Checks:** Separates basic service liveness from readiness/model availability so callers receive **503** when the model is not ready.
+- **Configuration & Versioning:** Centralizes settings and **MODEL_PATH** handling in **app/settings.py** and **app/model_adapter.py** while returning **model_version** in prediction responses.
+
+---
+
+## **Deployment, Release & CI/CD**
+
+- Automated CI checks run via GitHub Actions (**build-and-test**) on pull requests, **main**, and release tags.
+- Verified Day 2 run **#23** (**49620760178**) on **workshop-ebtihal**, and published release/tag **v1.0.0** on **main** with verified workflow run **#15** (**49520343195**) alongside merged PRs **#1** and **#2**.
+
+---
+
+## **Key Links & Runs**
+
+- **Repository:** https://github.com/awlawiya-ebtihal/awlawiya-ebtihal
+- **Day 2 Workflow Run (#23):** https://github.com/awlawiya-ebtihal/awlawiya-ebtihal/actions/runs/49620760178
+- **Merged PR (#1):** https://github.com/awlawiya-ebtihal/awlawiya-ebtihal/pull/1
+- **Merged PR (#2):** https://github.com/awlawiya-ebtihal/awlawiya-ebtihal/pull/2
+- **Red Run (score > 0.5):** https://github.com/awlawiya-ebtihal/awlawiya-ebtihal/actions/runs/49505389369
+- **Green Run (score >= 0.5):** https://github.com/awlawiya-ebtihal/awlawiya-ebtihal/actions/runs/49506648622
+- **Release / Tag v1.0.0:** https://github.com/awlawiya-ebtihal/awlawiya-ebtihal/releases/tag/v1.0.0
+- **v1.0.0 Workflow Run (#15):** https://github.com/awlawiya-ebtihal/awlawiya-ebtihal/actions/runs/49520343195
+
+---
+
+## **Technical Pipeline**
+
+1. **Domain & API Implementation:** Build **app/domain.py**, **app/model_adapter.py**, **app/settings.py**, and **app/main.py** with clear separation of responsibilities.
+2. **Validation & Error Contracts:** Enforce strict schema validation (**200** for valid requests, **422** for malformed/fractional/out-of-range/extra fields, and **503** when readiness or model loading fails).
+3. **Unit & API Testing:** Run **pytest** across core, API, and behavior tests, including **tests/test_api.py** checks (**8 passed**), threshold boundary checks at **0.5**, and regression verification (**score > 0.5** vs. **score >= 0.5**).
+4. **Pull Requests & CI Checks:** Push changes to branches/PRs, confirm GitHub Actions checks pass, and merge PRs **#1** and **#2** into **main**.
+5. **Notebook & Review Documentation:** Execute and save **REVIEW.md** inside **notebooks/Awlawiya.ipynb** (**Copy_of_Awlawiya.ipynb**), merge updates into **main**, and document the project in **README.md**.
+6. **Release & Tag Verification:** Create release/tag **v1.0.0** on **main** and confirm the corresponding GitHub Actions run (**#15**) succeeds.
+
+---
+
+## **Repository Structure**
+
+- **app/** — FastAPI service (**__init__.py**, **domain.py**, **model_adapter.py**, **settings.py**, **main.py**)
+- **tests/** — Test suites (**test_core.py**, **test_api.py**, **test_behavior.py**)
+- **.github/workflows/** — GitHub Actions CI workflows
+- **notebooks/Awlawiya.ipynb** — Primary workshop notebook saved in the repository structure
+- **Copy_of_Awlawiya.ipynb** — Google Colab notebook implementation, checks, and **REVIEW.md** generation
+- **README.md** — Project documentation, architecture diagram, verification summary, and links
+
+---
+
+## **Quick Start**
+
+### **Clone and Inspect the Repository**
+
+- Run `git clone https://github.com/awlawiya-ebtihal/awlawiya-ebtihal.git` and `cd awlawiya-ebtihal` to access the source files, tests, and workflows.
+
+### **Run the Executed Notebook**
+
+- Open **notebooks/Awlawiya.ipynb** (or **Copy_of_Awlawiya.ipynb**) in Google Colab, review the implemented modules and tests, and inspect the generated **REVIEW.md** output (**Saved REVIEW.md**).
+
+### **Run Tests & Service Locally**
+
+- Run `pytest -q` from the repository root to execute the unit, API, and behavior test suite.
+
+---
+
+## **Interpretation and Limitations**
+
+- Workflow run **#15** on **v1.0.0** passed **build-and-test**; the current workflow configuration does not include an image digest step, **staging PASS** log output, or a GitHub Actions artifact.
+- The notebook (**notebooks/Awlawiya.ipynb** / **Copy_of_Awlawiya.ipynb**) includes the executed **REVIEW.md** generation cell (**Saved REVIEW.md**) and has been merged into **main**.
+- Automated priority rules and thresholds support consistent triage and should be paired with domain policies and operational review before production deployment.
+
+---
+
+## **Training-Program Attribution**
+
+This project was completed for the **AI Software Engineering for AI Systems** program, delivered by **SDAIA Academy** via **Learning Space**.
+
+**Training-program reference:** **SDAIA Academy** on GitHub — https://github.com/SDAIAAcademy
