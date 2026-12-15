@@ -1,0 +1,55 @@
+name: workshop
+
+on:
+  push:
+    branches:
+      - workshop-ebtihal
+      - main
+  pull_request:
+    branches:
+      - main
+  tags:
+    - "v*"
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Extract project files from notebook
+        run: |
+          python -c "
+          import json, pathlib
+          nb = json.loads(pathlib.Path('Copy_of_Awlawiya.ipynb').read_text(encoding='utf-8'))
+          build = pathlib.Path('build')
+          build.mkdir(exist_ok=True)
+          def write(path, content):
+              p = build / path
+              p.parent.mkdir(parents=True, exist_ok=True)
+              p.write_text(content, encoding='utf-8')
+          for cell in nb['cells']:
+              src = ''.join(cell.get('source', []))
+              if src.lstrip().startswith('# project-file'):
+                  exec(src, {'write': write})
+          "
+
+      - name: Compile Python source
+        working-directory: build
+        run: python -m compileall -q app
+
+      - name: Install and test
+        working-directory: build
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi uvicorn pydantic scikit-learn joblib httpx ruff mypy pytest
+          ruff check app tests scripts
+          ruff format --check app tests scripts
+          mypy app
+          pytest -q
